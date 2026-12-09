@@ -125,11 +125,20 @@ export type DashboardData = {
   products: Array<{
     id: string;
     name: string;
+    subtitle: string;
+    description: string;
+    categoryId: string;
+    categoryName: string;
     price: number;
+    originalPrice: number | null;
     stock: number;
     salesCount: number;
     rating: number;
+    reviewCount: number;
     status: string;
+    imageUrl: string;
+    tags: string;
+    specs: string;
   }>;
   aiRuns: Array<{
     id: string;
@@ -141,6 +150,9 @@ export type DashboardData = {
     recommendationCount: number;
   }>;
   categories: Array<{ name: string; itemCount: number; revenue: number }>;
+  categoryOptions: Array<{ id: string; name: string }>;
 };
 
 export type PromptSeed = { id: number; text: string } | null;
+
+

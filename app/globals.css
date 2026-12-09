@@ -762,3 +762,45 @@ main { min-height: 70vh; }
   .mobile-menu > button { min-height: 42px; border: 0; border-radius: 10px; padding: 0 12px; background: transparent; color: var(--ink-soft); display: flex; align-items: center; gap: 9px; text-align: left; }
   .mobile-menu > button.is-active { background: var(--mint); color: var(--forest); font-weight: 800; }
 }
+
+/* Admin product editor */
+.inventory-head-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.panel-action { min-height: 31px; padding: 0 11px; border: 1px solid var(--forest); border-radius: 999px; background: var(--forest); color: #fff; font-size: 9.5px; font-weight: 800; display: inline-flex; align-items: center; gap: 5px; }
+.panel-action:hover { background: var(--forest-deep); }
+.admin-product-cell { display: flex; align-items: center; gap: 9px; min-width: 230px; }
+.admin-product-cell img { width: 42px; height: 42px; flex: 0 0 42px; border-radius: 9px; object-fit: cover; background: #edf0e8; }
+.admin-product-cell > div { min-width: 0; }
+.admin-product-cell strong { max-width: 200px; overflow: hidden; text-overflow: ellipsis; }
+.admin-product-cell small { display: block; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.stock-actions .edit-action { display: inline-flex; align-items: center; justify-content: center; gap: 3px; padding: 0 8px; border-color: #c6dbcb; background: var(--mint); color: var(--forest); }
+.admin-editor-backdrop { z-index: 140; }
+.admin-product-editor { position: relative; width: min(820px,100%); max-height: calc(100vh - 36px); overflow-y: auto; border: 1px solid rgba(255,255,255,.7); border-radius: 25px; background: #fffdf9; box-shadow: var(--shadow-lg); padding: 25px; animation: fadeUp .2s ease both; }
+.admin-product-editor__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 17px; }
+.admin-product-editor__head > div > span { color: var(--carrot-deep); font-size: 9px; font-weight: 800; letter-spacing: .14em; }
+.admin-product-editor__head h2 { margin: 3px 0 0; font-family: var(--font-serif); font-size: 28px; line-height: 1.25; }
+.admin-product-editor .form-error { margin-bottom: 13px; }
+.editor-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.editor-grid .full-span { grid-column: 1 / -1; }
+.editor-grid label > span { display: block; margin-bottom: 5px; color: var(--ink-soft); font-size: 10px; font-weight: 700; }
+.editor-grid label > span small { color: var(--ink-faint); font-weight: 400; }
+.editor-grid input, .editor-grid select, .editor-grid textarea { width: 100%; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); outline: none; font-size: 11px; }
+.editor-grid input, .editor-grid select { height: 42px; padding: 0 11px; }
+.editor-grid textarea { resize: vertical; min-height: 88px; padding: 9px 11px; line-height: 1.6; }
+.editor-grid input:focus, .editor-grid select:focus, .editor-grid textarea:focus { border-color: var(--forest); box-shadow: 0 0 0 3px rgba(29,73,55,.08); }
+.editor-grid .code-textarea { font-family: ui-monospace,SFMono-Regular,Menlo,monospace; font-size: 10px; background: #f8f7f2; }
+.editor-preview { display: flex; align-items: center; gap: 12px; margin-top: 14px; padding: 11px; border-radius: 13px; background: #f5f3ed; }
+.editor-preview img { width: 58px; height: 58px; flex: 0 0 58px; border-radius: 10px; object-fit: cover; background: #e9ece5; }
+.editor-preview > div { display: flex; flex-direction: column; min-width: 0; }
+.editor-preview span { color: var(--ink-faint); font-size: 8.5px; }
+.editor-preview strong { margin-top: 1px; font-family: var(--font-serif); font-size: 14px; }
+.editor-preview small { color: var(--ink-faint); font-size: 9.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.editor-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+@media (max-width: 680px) {
+  .inventory-head-actions { align-items: flex-start; flex-direction: column; }
+  .inventory-head-actions .panel-hint { display: none; }
+  .admin-product-editor { padding: 20px 16px; border-radius: 20px; }
+  .editor-grid { grid-template-columns: 1fr; }
+  .editor-grid .full-span { grid-column: auto; }
+  .editor-actions { flex-direction: column-reverse; }
+  .editor-actions button { width: 100%; }
+}

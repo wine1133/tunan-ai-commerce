@@ -8,7 +8,7 @@ export async function GET(request: Request) {
   const auth = await requireAdmin(request);
   if (auth instanceof Response) return auth;
   const db = getD1();
-  const [summary, orders, products, aiRuns, categories] = await Promise.all([
+  const [summary, orders, products, aiRuns, categories, categoryOptions] = await Promise.all([
     db
       .prepare(
         `SELECT
@@ -28,8 +28,12 @@ export async function GET(request: Request) {
       .all(),
     db
       .prepare(
-        `SELECT id, name, price, stock, sales_count AS salesCount, rating, status
-         FROM products ORDER BY stock ASC LIMIT 12`,
+        `SELECT p.id, p.name, p.subtitle, p.description, p.category_id AS categoryId,
+                p.price, p.original_price AS originalPrice, p.stock, p.sales_count AS salesCount,
+                p.rating, p.review_count AS reviewCount, p.status,
+                c.name AS categoryName, p.image_url AS imageUrl, p.tags, p.specs
+         FROM products p JOIN categories c ON c.id = p.category_id
+         ORDER BY p.stock ASC`,
       )
       .all(),
     db
@@ -49,6 +53,7 @@ export async function GET(request: Request) {
          GROUP BY c.id ORDER BY revenue DESC`,
       )
       .all(),
+    db.prepare("SELECT id, name FROM categories ORDER BY sort_order ASC").all(),
   ]);
   return json({
     ok: true,
@@ -57,5 +62,6 @@ export async function GET(request: Request) {
     products: products.results ?? [],
     aiRuns: aiRuns.results ?? [],
     categories: categories.results ?? [],
+    categoryOptions: categoryOptions.results ?? [],
   });
 }
