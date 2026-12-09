@@ -25,6 +25,7 @@ type ProductRow = {
 };
 
 export async function GET() {
+  try {
   await ensureSeedData();
   const db = getD1();
   const [categoriesResult, productsResult, stats] = await Promise.all([
@@ -69,4 +70,10 @@ export async function GET() {
     stats,
     heroPickIds: ["p-headphone", "p-serum", "p-backpack"],
   });
+  } catch (error) {
+    console.error('catalog_failed', error);
+    return json({ ok: false, message: error instanceof Error ? error.message : String(error) }, { status: 500 });
+  }
 }
+
+

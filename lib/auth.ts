@@ -41,7 +41,7 @@ export async function hashPassword(password: string, salt = crypto.randomUUID())
     {
       name: "PBKDF2",
       salt: new TextEncoder().encode(salt),
-      iterations: 120_000,
+      iterations: 100_000,
       hash: "SHA-256",
     },
     keyMaterial,
@@ -137,5 +137,6 @@ export async function requireAdmin(request: Request): Promise<SessionUser | Resp
   if (user.role !== "ADMIN") return apiError("当前账号没有运营后台权限", 403);
   return user;
 }
+
 
 

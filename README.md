@@ -97,7 +97,7 @@ npm run dev -- --port 5173
 
 ## 安全说明
 
-- 密码使用 PBKDF2-SHA256（120,000 次迭代）加盐哈希。
+- 密码使用 PBKDF2-SHA256（100,000 次迭代）加盐哈希。
 - 登录后使用随机 256 位会话 Token，数据库仅保存 SHA-256 摘要。
 - 会话 Cookie 使用 `HttpOnly`、`SameSite=Lax`，生产环境额外启用 `Secure`。
 - 管理接口在每个请求中校验管理员角色。
@@ -106,3 +106,4 @@ npm run dev -- --port 5173
 ## 部署
 
 项目使用 Sites 托管，运行时为 Cloudflare Worker，数据库为 D1。发布时由 Sites 自动执行 Drizzle 迁移并部署 Worker。
+
